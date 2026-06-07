@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "LeetClip",
+  "version": "1.0",
+  "description": "Seamlessly copies LeetCode problems, your code, and a custom prompt to the clipboard.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["*://leetcode.com/problems/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "inject.js",
+        "assets/copy.svg"
+    ],
+      "matches": ["*://leetcode.com/*"]
+    }
+  ]
+}
